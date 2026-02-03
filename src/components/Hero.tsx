@@ -10,7 +10,6 @@ const Hero = () => {
     offset: ["start start", "end start"],
   });
 
-  // Parallax transforms
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.8, 0.3]);
@@ -37,93 +36,55 @@ const Hero = () => {
           alt="Pizza artesanal"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-hero" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
       </motion.div>
-
-      {/* Animated overlay particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(6)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 rounded-full bg-cheese/30"
-            initial={{ 
-              x: Math.random() * 100 + "%", 
-              y: "100%",
-              opacity: 0 
-            }}
-            animate={{ 
-              y: "-10%",
-              opacity: [0, 0.8, 0],
-            }}
-            transition={{
-              duration: 8 + Math.random() * 4,
-              repeat: Infinity,
-              delay: i * 1.5,
-              ease: "linear",
-            }}
-          />
-        ))}
-      </div>
 
       {/* Content with Parallax */}
       <motion.div 
         className="relative z-10 container mx-auto px-4 py-32 text-center"
         style={{ y: textY, opacity }}
       >
-        <div className="max-w-3xl mx-auto">
-          <motion.span 
+        <div className="max-w-2xl mx-auto">
+          <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-block px-4 py-2 rounded-full bg-primary/20 text-primary-foreground text-sm font-medium mb-6 backdrop-blur-sm"
+            className="text-cream/80 text-sm uppercase tracking-widest mb-4"
           >
-            🔥 Forno a lenha tradicional
-          </motion.span>
+            Desde 1998 • Forno a lenha
+          </motion.p>
           
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-6"
+            className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-cream leading-tight mb-6"
           >
-            A melhor pizza da sua região, entregue{" "}
-            <motion.span 
-              className="text-cheese inline-block"
-              animate={{ 
-                textShadow: [
-                  "0 0 20px hsl(45 80% 75% / 0.5)",
-                  "0 0 40px hsl(45 80% 75% / 0.8)",
-                  "0 0 20px hsl(45 80% 75% / 0.5)",
-                ]
-              }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              quentinha
-            </motion.span>{" "}
-            na sua casa.
+            Pizza de verdade,<br />
+            <span className="text-cheese">do jeito que você merece.</span>
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-xl text-primary-foreground/90 mb-10"
+            className="text-lg text-cream/80 mb-8"
           >
-            Forno a lenha, ingredientes selecionados e entrega rápida.
+            Massa artesanal, ingredientes selecionados e entrega rápida na sua casa.
           </motion.p>
           
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
+            className="flex flex-col sm:flex-row gap-3 justify-center"
           >
             <Button
               variant="hero"
               size="xl"
               onClick={scrollToMenu}
             >
-              🍕 Ver Cardápio
+              Ver Cardápio
             </Button>
             <Button variant="whatsapp" size="xl" asChild>
               <a
@@ -131,30 +92,26 @@ const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                📲 Pedir no WhatsApp
+                Pedir no WhatsApp
               </a>
             </Button>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Scroll indicator with animation */}
+      {/* Scroll indicator */}
       <motion.div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
       >
         <motion.div 
-          className="w-6 h-10 border-2 border-primary-foreground/40 rounded-full flex items-start justify-center p-2"
-          animate={{ y: [0, 5, 0] }}
+          className="w-5 h-8 border-2 border-cream/30 rounded-full flex items-start justify-center p-1.5"
+          animate={{ y: [0, 4, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
-          <motion.div 
-            className="w-1 h-3 bg-primary-foreground/60 rounded-full"
-            animate={{ opacity: [0.6, 1, 0.6], height: ["12px", "8px", "12px"] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
+          <div className="w-1 h-2 bg-cream/50 rounded-full" />
         </motion.div>
       </motion.div>
     </section>

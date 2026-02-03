@@ -1,43 +1,35 @@
-import { Rocket, Flame, Award } from "lucide-react";
-
-const features = [
-  {
-    icon: Rocket,
-    title: "Entrega Rápida",
-    description: "Sua pizza chega quentinha em até 40 minutos.",
-  },
-  {
-    icon: Flame,
-    title: "Forno a Lenha",
-    description: "Sabor autêntico com massa artesanal assada na hora.",
-  },
-  {
-    icon: Award,
-    title: "Ingredientes Premium",
-    description: "Selecionamos os melhores queijos e ingredientes.",
-  },
-];
-
 const Features = () => {
   return (
-    <section className="py-20 bg-secondary">
+    <section className="py-16 bg-cream border-y border-border">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <div
-              key={feature.title}
-              className="bg-card rounded-2xl p-8 text-center shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-warm flex items-center justify-center shadow-warm">
-                <feature.icon className="w-8 h-8 text-primary-foreground" />
-              </div>
-              <h3 className="font-display text-xl font-bold text-foreground mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-muted-foreground">{feature.description}</p>
+        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 text-center">
+          <div className="flex items-center gap-3">
+            <span className="text-3xl">🚀</span>
+            <div className="text-left">
+              <p className="font-display font-bold text-foreground">Entrega em 40min</p>
+              <p className="text-sm text-muted-foreground">ou grátis</p>
             </div>
-          ))}
+          </div>
+          
+          <div className="w-px h-12 bg-border hidden md:block" />
+          
+          <div className="flex items-center gap-3">
+            <span className="text-3xl">🔥</span>
+            <div className="text-left">
+              <p className="font-display font-bold text-foreground">Forno a Lenha</p>
+              <p className="text-sm text-muted-foreground">desde 1998</p>
+            </div>
+          </div>
+          
+          <div className="w-px h-12 bg-border hidden md:block" />
+          
+          <div className="flex items-center gap-3">
+            <span className="text-3xl">⭐</span>
+            <div className="text-left">
+              <p className="font-display font-bold text-foreground">4.9 no iFood</p>
+              <p className="text-sm text-muted-foreground">+2.000 avaliações</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
