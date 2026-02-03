@@ -1,63 +1,40 @@
-import { motion } from "framer-motion";
-
 const About = () => {
   return (
-    <section id="sobre" className="py-24 bg-muted/30">
+    <section id="sobre" className="py-20 bg-muted/50">
       <div className="container mx-auto px-4">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            {/* Text Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="text-sm text-muted-foreground uppercase tracking-widest mb-4">
-                Nossa História
-              </p>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6 leading-tight">
-                Tradição italiana desde 1998
+        <div className="max-w-3xl mx-auto">
+          <div className="grid md:grid-cols-5 gap-12 items-start">
+            <div className="md:col-span-3">
+              <h2 className="font-display text-3xl font-bold text-foreground mb-6">
+                Nossa história
               </h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  A Pizzaria Forno nasceu do sonho de trazer a autêntica pizza napolitana para São Paulo. Nosso fundador trouxe da Itália não apenas receitas, mas uma filosofia: ingredientes simples, preparados com excelência.
+                  A Forneria da Vila nasceu em 2008, quando o chef Ricardo Almeida decidiu trazer para São Paulo a técnica napolitana que aprendeu em um estágio de 6 meses na Associazione Verace Pizza Napoletana, em Nápoles.
                 </p>
                 <p>
-                  Hoje, após mais de duas décadas, mantemos o mesmo compromisso. Massa fermentada por 48 horas, molho de tomates San Marzano, mussarela de búfala fresca. Cada pizza é uma experiência.
+                  Começamos com um pequeno espaço de 40m² na Vila Madalena e um forno a lenha construído por um mestre forneiro italiano. Hoje, continuamos no mesmo endereço, com o mesmo forno e o mesmo compromisso: fazer pizza de verdade.
+                </p>
+                <p>
+                  Nossa massa leva apenas farinha italiana tipo 00, água, sal e fermento natural. Fermenta por no mínimo 48 horas e é assada a 450°C por 90 segundos. Simples assim.
                 </p>
               </div>
-            </motion.div>
+            </div>
             
-            {/* Stats Grid */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="grid grid-cols-2 gap-4"
-            >
-              {[
-                { value: "25+", label: "anos de tradição" },
-                { value: "50k+", label: "pizzas entregues" },
-                { value: "4.9", label: "nota no iFood" },
-                { value: "40min", label: "entrega média" },
-              ].map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 + index * 0.1 }}
-                  className="bg-card border border-border rounded-2xl p-6 text-center hover:border-primary/30 hover:shadow-lg transition-all duration-300"
-                >
-                  <p className="font-display text-3xl font-bold text-primary mb-1">
-                    {stat.value}
-                  </p>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
-                </motion.div>
-              ))}
-            </motion.div>
+            <div className="md:col-span-2 space-y-6">
+              <div className="bg-card border border-border rounded-lg p-6">
+                <p className="text-4xl font-display font-bold text-primary mb-1">16</p>
+                <p className="text-muted-foreground text-sm">anos de história</p>
+              </div>
+              <div className="bg-card border border-border rounded-lg p-6">
+                <p className="text-4xl font-display font-bold text-primary mb-1">48h</p>
+                <p className="text-muted-foreground text-sm">de fermentação da massa</p>
+              </div>
+              <div className="bg-card border border-border rounded-lg p-6">
+                <p className="text-4xl font-display font-bold text-primary mb-1">90s</p>
+                <p className="text-muted-foreground text-sm">de forno a 450°C</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
