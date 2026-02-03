@@ -6,55 +6,55 @@
 
 @layer base {
   :root {
-    /* Warm pizzeria palette */
-    --background: 30 30% 97%;
-    --foreground: 20 20% 15%;
+    /* Refined warm palette - more sophisticated */
+    --background: 30 15% 98%;
+    --foreground: 20 25% 12%;
 
-    --card: 30 25% 95%;
-    --card-foreground: 20 20% 15%;
+    --card: 30 15% 96%;
+    --card-foreground: 20 25% 12%;
 
-    --popover: 30 25% 95%;
-    --popover-foreground: 20 20% 15%;
+    --popover: 30 15% 96%;
+    --popover-foreground: 20 25% 12%;
 
-    /* Tomato red primary */
-    --primary: 8 75% 45%;
+    /* Deep terracotta primary - elegant and warm */
+    --primary: 12 65% 42%;
     --primary-foreground: 0 0% 100%;
 
-    /* Warm cream secondary */
-    --secondary: 35 40% 90%;
-    --secondary-foreground: 20 20% 15%;
+    /* Warm stone secondary */
+    --secondary: 30 20% 92%;
+    --secondary-foreground: 20 25% 12%;
 
-    --muted: 30 20% 92%;
-    --muted-foreground: 20 10% 45%;
+    --muted: 30 12% 90%;
+    --muted-foreground: 20 15% 40%;
 
-    /* Basil green accent */
-    --accent: 142 60% 40%;
+    /* Olive green accent - refined */
+    --accent: 85 35% 35%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 30 20% 85%;
-    --input: 30 20% 85%;
-    --ring: 8 75% 45%;
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 12 65% 42%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Custom pizzeria tokens */
-    --wood: 25 40% 25%;
-    --cheese: 45 80% 75%;
-    --fire: 25 95% 50%;
-    --cream: 35 50% 95%;
+    /* Custom refined tokens */
+    --wood: 25 35% 22%;
+    --cheese: 42 65% 72%;
+    --fire: 20 85% 48%;
+    --cream: 35 35% 96%;
     
-    /* Gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(8 75% 45%), hsl(25 95% 50%));
-    --gradient-hero: linear-gradient(180deg, hsl(20 20% 10% / 0.7), hsl(20 20% 10% / 0.4));
-    --gradient-card: linear-gradient(145deg, hsl(30 25% 98%), hsl(30 25% 92%));
+    /* Refined gradients */
+    --gradient-warm: linear-gradient(135deg, hsl(12 65% 42%), hsl(20 85% 48%));
+    --gradient-hero: linear-gradient(180deg, hsl(20 25% 8% / 0.75), hsl(20 25% 8% / 0.35));
+    --gradient-card: linear-gradient(145deg, hsl(30 15% 98%), hsl(30 15% 94%));
     
-    /* Shadows */
-    --shadow-warm: 0 4px 20px -4px hsl(8 75% 45% / 0.3);
-    --shadow-card: 0 4px 24px -8px hsl(20 20% 15% / 0.15);
-    --shadow-elevated: 0 20px 50px -12px hsl(20 20% 15% / 0.25);
+    /* Refined shadows */
+    --shadow-warm: 0 4px 16px -4px hsl(12 65% 42% / 0.2);
+    --shadow-card: 0 2px 16px -4px hsl(20 25% 12% / 0.08);
+    --shadow-elevated: 0 12px 40px -8px hsl(20 25% 12% / 0.15);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -67,33 +67,33 @@
   }
 
   .dark {
-    --background: 20 20% 8%;
-    --foreground: 30 20% 95%;
+    --background: 20 20% 6%;
+    --foreground: 30 15% 95%;
 
-    --card: 20 20% 12%;
-    --card-foreground: 30 20% 95%;
+    --card: 20 18% 10%;
+    --card-foreground: 30 15% 95%;
 
-    --popover: 20 20% 12%;
-    --popover-foreground: 30 20% 95%;
+    --popover: 20 18% 10%;
+    --popover-foreground: 30 15% 95%;
 
-    --primary: 8 75% 50%;
+    --primary: 12 60% 48%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 25 20% 18%;
-    --secondary-foreground: 30 20% 95%;
+    --secondary: 25 15% 15%;
+    --secondary-foreground: 30 15% 95%;
 
-    --muted: 25 15% 20%;
-    --muted-foreground: 30 15% 60%;
+    --muted: 25 12% 18%;
+    --muted-foreground: 30 12% 55%;
 
-    --accent: 142 55% 45%;
+    --accent: 85 30% 42%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 25 15% 20%;
-    --input: 25 15% 20%;
-    --ring: 8 75% 50%;
+    --border: 25 12% 18%;
+    --input: 25 12% 18%;
+    --ring: 12 60% 48%;
     
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -154,22 +154,5 @@
 
   .shadow-elevated {
     box-shadow: var(--shadow-elevated);
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-pulse-slow {
-    animation: pulse 3s ease-in-out infinite;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
   }
 }
