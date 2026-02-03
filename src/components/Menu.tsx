@@ -1,4 +1,6 @@
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { ShoppingBag } from "lucide-react";
 
 import pizzaCalabresa from "@/assets/pizza-calabresa.jpg";
 import pizzaMussarela from "@/assets/pizza-mussarela.jpg";
@@ -12,6 +14,7 @@ interface Pizza {
   price: string;
   description: string;
   image: string;
+  badge?: string;
 }
 
 const pizzas: Pizza[] = [
@@ -19,13 +22,15 @@ const pizzas: Pizza[] = [
     name: "Margherita", 
     price: "R$ 42", 
     description: "Molho de tomate San Marzano, mussarela de búfala, manjericão fresco e azeite extravirgem", 
-    image: pizzaMussarela 
+    image: pizzaMussarela,
+    badge: "Tradicional"
   },
   { 
     name: "Calabresa Artesanal", 
     price: "R$ 46", 
     description: "Calabresa defumada em casa, cebola roxa caramelizada e pimenta calabresa", 
-    image: pizzaCalabresa 
+    image: pizzaCalabresa,
+    badge: "Mais Pedida"
   },
   { 
     name: "Portuguesa", 
@@ -37,7 +42,8 @@ const pizzas: Pizza[] = [
     name: "Quattro Formaggi", 
     price: "R$ 52", 
     description: "Gorgonzola, provolone curado, parmesão 24 meses e mussarela de búfala", 
-    image: pizzaQuatroQueijos 
+    image: pizzaQuatroQueijos,
+    badge: "Premium"
   },
   { 
     name: "Frango com Catupiry", 
@@ -49,68 +55,108 @@ const pizzas: Pizza[] = [
     name: "Bacon Crocante", 
     price: "R$ 54", 
     description: "Bacon artesanal crocante, cebola crispy, mussarela e cheddar inglês", 
-    image: pizzaBacon 
+    image: pizzaBacon,
+    badge: "Novidade"
   },
 ];
 
 const Menu = () => {
   return (
-    <section id="cardapio" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto text-center mb-12">
-          <h2 className="font-display text-3xl font-bold text-foreground mb-4">
-            Cardápio
+    <section id="cardapio" className="py-24 bg-secondary/30 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
+      
+      <div className="container mx-auto px-4 relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-2xl mx-auto text-center mb-16"
+        >
+          <span className="text-primary font-medium text-sm uppercase tracking-wider">Sabores exclusivos</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mt-2 mb-4">
+            Nosso Cardápio
           </h2>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-lg">
             Todas as pizzas são individuais (aprox. 30cm). Massa de fermentação natural, assadas em forno a lenha.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {pizzas.map((pizza) => (
-            <div
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {pizzas.map((pizza, index) => (
+            <motion.div
               key={pizza.name}
-              className="group bg-card border border-border rounded-lg overflow-hidden hover:shadow-md transition-shadow"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+              whileHover={{ y: -8 }}
+              className="group bg-card rounded-2xl overflow-hidden shadow-card hover:shadow-elevated transition-all duration-300"
             >
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[4/3] overflow-hidden relative">
                 <img
                   src={pizza.image}
                   alt={pizza.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
-              </div>
-              
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-3 mb-2">
-                  <h3 className="font-display font-semibold text-foreground">
-                    {pizza.name}
-                  </h3>
-                  <span className="font-semibold text-primary whitespace-nowrap">
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                {/* Badge */}
+                {pizza.badge && (
+                  <div className="absolute top-4 left-4">
+                    <span className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1.5 rounded-full shadow-warm">
+                      {pizza.badge}
+                    </span>
+                  </div>
+                )}
+
+                {/* Price badge */}
+                <div className="absolute top-4 right-4">
+                  <span className="bg-background/95 backdrop-blur-sm text-foreground font-bold px-3 py-1.5 rounded-full shadow-lg text-sm">
                     {pizza.price}
                   </span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
+              </div>
+              
+              <div className="p-6">
+                <h3 className="font-display text-xl font-bold text-foreground mb-2">
+                  {pizza.name}
+                </h3>
+                <p className="text-muted-foreground text-sm mb-5 line-clamp-2 leading-relaxed">
                   {pizza.description}
                 </p>
-                <Button variant="outline" size="sm" className="w-full" asChild>
+                <Button className="w-full group/btn" asChild>
                   <a
                     href={`https://wa.me/5511999999999?text=Olá, gostaria de pedir: ${pizza.name}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Adicionar ao pedido
+                    <ShoppingBag className="w-4 h-4 mr-2 group-hover/btn:scale-110 transition-transform" />
+                    Pedir agora
                   </a>
                 </Button>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        <div className="text-center mt-10">
-          <p className="text-sm text-muted-foreground">
-            Consulte nosso cardápio completo com entradas, bebidas e sobremesas pelo WhatsApp
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-center mt-12"
+        >
+          <p className="text-muted-foreground mb-4">
+            Quer ver o cardápio completo com entradas, bebidas e sobremesas?
           </p>
-        </div>
+          <Button variant="outline" size="lg" asChild>
+            <a href="https://wa.me/5511999999999?text=Olá, quero ver o cardápio completo!" target="_blank" rel="noopener noreferrer">
+              Ver cardápio completo
+            </a>
+          </Button>
+        </motion.div>
       </div>
     </section>
   );
