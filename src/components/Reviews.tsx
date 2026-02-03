@@ -1,75 +1,66 @@
-import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 
 const reviews = [
   {
-    name: "Carla M.",
-    text: "Peço toda sexta. A calabresa é absurda de boa, e sempre chega quente mesmo morando longe.",
-    rating: 5,
-    date: "há 2 dias",
+    name: "Fernanda Oliveira",
+    text: "A melhor pizza que já comi em SP. A massa de fermentação longa faz toda diferença. Virei cliente fiel.",
+    source: "Google",
+    date: "Nov 2024",
   },
   {
-    name: "Ricardo P.",
-    text: "Finalmente uma pizzaria que acerta na borda. Crocante por fora, macia por dentro. Sabor de pizza de verdade.",
-    rating: 5,
-    date: "há 1 semana",
+    name: "Marcos Tanaka",
+    text: "Ambiente aconchegante e atendimento impecável. A Quattro Formaggi é imperdível. Preço justo pelo que entrega.",
+    source: "Google",
+    date: "Out 2024",
   },
   {
-    name: "Juliana S.",
-    text: "Melhor custo-benefício da região. A promo de 2 médias é imbatível!",
-    rating: 5,
-    date: "há 3 dias",
+    name: "Carolina Mendes",
+    text: "Pedi delivery e chegou em 35min, ainda bem quente. A calabresa artesanal é diferenciada, nada parecido com as outras.",
+    source: "iFood",
+    date: "Nov 2024",
   },
 ];
 
 const Reviews = () => {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <motion.div 
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="flex items-center justify-center gap-1 mb-3">
+        <div className="max-w-2xl mx-auto text-center mb-12">
+          <h2 className="font-display text-3xl font-bold text-foreground mb-4">
+            O que dizem sobre nós
+          </h2>
+          <div className="flex items-center justify-center gap-2 text-muted-foreground">
+            <div className="flex">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-fire text-fire" />
+                <Star key={i} className="w-4 h-4 fill-primary text-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">
-              <span className="font-semibold text-foreground">4.9</span> • 2.347 avaliações
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {reviews.map((review, index) => (
-              <motion.div
-                key={review.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                whileHover={{ y: -4 }}
-                className="bg-card border border-border rounded-xl p-5 transition-shadow hover:shadow-lg"
-              >
-                <div className="flex items-center gap-1 mb-3">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-fire text-fire" />
-                  ))}
-                </div>
-                <p className="text-foreground text-sm mb-4 leading-relaxed">
-                  "{review.text}"
-                </p>
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-foreground text-sm">{review.name}</span>
-                  <span className="text-xs text-muted-foreground">{review.date}</span>
-                </div>
-              </motion.div>
-            ))}
+            <span className="text-sm">4.8 de 5 • 847 avaliações no Google</span>
           </div>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {reviews.map((review) => (
+            <div
+              key={review.name}
+              className="bg-card border border-border rounded-lg p-6"
+            >
+              <div className="flex mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                ))}
+              </div>
+              <p className="text-foreground text-sm mb-4 leading-relaxed">
+                "{review.text}"
+              </p>
+              <div className="flex items-center justify-between text-sm">
+                <span className="font-medium text-foreground">{review.name}</span>
+                <span className="text-muted-foreground text-xs">
+                  {review.source} • {review.date}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

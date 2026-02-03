@@ -1,26 +1,15 @@
-import { motion } from "framer-motion";
-
 const Footer = () => {
   return (
-    <footer className="border-t border-border bg-muted/30">
-      <div className="container mx-auto px-4 py-12">
-        <motion.div 
-          className="flex flex-col md:flex-row items-center justify-between gap-6"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <span className="text-xl">🍕</span>
-            <span className="font-display font-bold text-foreground">Pizzaria Forno</span>
-          </div>
-
-          {/* Links */}
-          <div className="flex items-center gap-6 text-sm text-muted-foreground">
+    <footer className="border-t border-border py-8">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <p className="font-display font-semibold text-foreground">
+            Forneria da Vila
+          </p>
+          
+          <div className="flex items-center gap-6">
             <a 
-              href="https://instagram.com" 
+              href="https://instagram.com/forneriadavila" 
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-foreground transition-colors"
@@ -37,11 +26,8 @@ const Footer = () => {
             </a>
           </div>
 
-          {/* Copyright */}
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Pizzaria Forno
-          </p>
-        </motion.div>
+          <p>© {new Date().getFullYear()} Todos os direitos reservados</p>
+        </div>
       </div>
     </footer>
   );
