@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 import pizzaCalabresa from "@/assets/pizza-calabresa.jpg";
 import pizzaMussarela from "@/assets/pizza-mussarela.jpg";
@@ -40,57 +41,72 @@ const menuData: MenuCategory[] = [
 
 const Menu = () => {
   return (
-    <section id="cardapio" className="py-20 bg-background">
+    <section id="cardapio" className="py-24 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
-            Nosso Cardápio
-          </h2>
-          <p className="text-muted-foreground">
-            Feitas na hora, assadas em forno a lenha
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <p className="text-sm text-muted-foreground uppercase tracking-widest mb-4">
+            Cardápio
           </p>
-        </div>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
+            Feitas na hora, assadas em forno a lenha
+          </h2>
+        </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
-          {menuData.map((category) => (
-            <div key={category.title}>
-              <h3 className="font-display text-xl font-bold text-foreground mb-5 pb-2 border-b border-border">
+        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+          {menuData.map((category, categoryIndex) => (
+            <motion.div 
+              key={category.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: categoryIndex * 0.1, duration: 0.5 }}
+            >
+              <h3 className="font-display text-lg font-semibold text-foreground mb-6 pb-3 border-b border-border">
                 {category.title}
               </h3>
-              <div className="space-y-4">
-                {category.pizzas.map((pizza) => (
-                  <div
+              <div className="space-y-3">
+                {category.pizzas.map((pizza, index) => (
+                  <motion.div
                     key={pizza.name}
-                    className="flex gap-4 p-3 rounded-xl hover:bg-card transition-colors group"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.1 + index * 0.05 }}
+                    whileHover={{ x: 4 }}
+                    className="group flex gap-4 p-3 -mx-3 rounded-xl hover:bg-muted/50 transition-all cursor-pointer"
                   >
                     {/* Pizza Image */}
-                    <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+                    <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-border">
                       <img
                         src={pizza.image}
                         alt={pizza.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                     </div>
                     
                     {/* Pizza Info */}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-display font-semibold text-foreground">
+                      <div className="flex items-start justify-between gap-2 mb-1">
+                        <h4 className="font-medium text-foreground group-hover:text-primary transition-colors">
                           {pizza.name}
                         </h4>
-                        <span className="font-bold text-primary whitespace-nowrap">
+                        <span className="font-semibold text-primary whitespace-nowrap text-sm">
                           {pizza.price}
                         </span>
                       </div>
-                      {pizza.description && (
-                        <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-                          {pizza.description}
-                        </p>
-                      )}
+                      <p className="text-sm text-muted-foreground line-clamp-1 mb-2">
+                        {pizza.description}
+                      </p>
                       <Button 
-                        variant="link" 
+                        variant="ghost" 
                         size="sm" 
-                        className="p-0 h-auto text-primary mt-2" 
+                        className="h-auto p-0 text-xs text-muted-foreground hover:text-primary hover:bg-transparent"
                         asChild
                       >
                         <a
@@ -102,10 +118,10 @@ const Menu = () => {
                         </a>
                       </Button>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
