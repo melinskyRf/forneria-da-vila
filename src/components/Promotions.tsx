@@ -1,112 +1,87 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Tag, Clock, Percent } from "lucide-react";
+import { Clock } from "lucide-react";
 import promoDuasPizzas from "@/assets/promo-duas-pizzas.jpg";
 import promoPizzaRefri from "@/assets/promo-pizza-refri.jpg";
 
 const promos = [
   {
     title: "Terça em Dobro",
-    description: "Leve 2 pizzas tradicionais pelo preço de 1,5. Válido para retirada no balcão.",
+    description: "2 pizzas tradicionais pelo preço de 1,5. Retirada no balcão.",
     image: promoDuasPizzas,
-    terms: "Terças-feiras, das 18h às 22h",
-    discount: "50% OFF",
-    icon: Percent,
+    terms: "Terças, 18h às 22h",
+    tag: "50% OFF na 2ª",
   },
   {
     title: "Combo Almoço",
-    description: "Pizza individual + refrigerante 350ml + sobremesa do dia.",
+    description: "Pizza individual + refri 350ml + sobremesa do dia por R$ 39,90.",
     image: promoPizzaRefri,
-    price: "R$ 39,90",
-    terms: "Seg a Sex, das 12h às 15h",
-    discount: "25% OFF",
-    icon: Tag,
+    terms: "Seg a Sex, 12h às 15h",
+    tag: "R$ 39,90",
   },
 ];
 
 const Promotions = () => {
   return (
-    <section id="promocoes" className="py-24 bg-foreground relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-10 left-10 w-24 h-24 border border-primary/20 rounded-full" />
-      <div className="absolute bottom-10 right-10 w-32 h-32 border border-primary/20 rounded-full" />
-      <div className="absolute top-1/2 left-1/4 w-2 h-2 bg-primary/50 rounded-full" />
-      <div className="absolute top-1/3 right-1/4 w-3 h-3 bg-primary/30 rounded-full" />
-      
-      <div className="container mx-auto px-4 relative z-10">
+    <section id="promocoes" className="py-20 bg-foreground">
+      <div className="container mx-auto px-4">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-2xl mx-auto text-center mb-16"
+          className="text-center mb-12"
         >
-          <span className="text-primary font-medium text-sm uppercase tracking-wider">Ofertas especiais</span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-background mt-2 mb-4">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-background mb-2">
             Promoções da Semana
           </h2>
-          <p className="text-background/70 text-lg">
-            Aproveite nossas ofertas exclusivas e economize no seu pedido.
+          <p className="text-background/60">
+            Ofertas com validade limitada.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {promos.map((promo, index) => (
             <motion.div
               key={promo.title}
-              initial={{ opacity: 0, x: index === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.2, duration: 0.5 }}
-              className="group bg-card rounded-2xl overflow-hidden shadow-elevated hover:shadow-glow transition-all duration-300"
+              transition={{ delay: index * 0.15 }}
+              className="bg-card rounded-xl overflow-hidden shadow-card"
             >
               <div className="aspect-video overflow-hidden relative">
                 <img
                   src={promo.image}
                   alt={promo.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover"
                 />
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
-                
-                {/* Discount badge */}
-                <div className="absolute top-4 right-4">
-                  <span className="bg-primary text-primary-foreground text-sm font-bold px-4 py-2 rounded-full shadow-warm flex items-center gap-2">
-                    <promo.icon className="w-4 h-4" />
-                    {promo.discount}
+                <div className="absolute top-3 right-3">
+                  <span className="bg-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-full">
+                    {promo.tag}
                   </span>
-                </div>
-
-                {/* Title overlay */}
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="font-display text-2xl font-bold text-background">
-                    {promo.title}
-                  </h3>
                 </div>
               </div>
               
-              <div className="p-6 bg-gradient-to-b from-card to-secondary/30">
-                <p className="text-muted-foreground mb-4 leading-relaxed">
+              <div className="p-5">
+                <h3 className="font-display text-xl font-bold text-foreground mb-2">
+                  {promo.title}
+                </h3>
+                <p className="text-muted-foreground text-sm mb-3">
                   {promo.description}
                 </p>
                 
-                {promo.price && (
-                  <p className="text-3xl font-display font-bold text-primary mb-4">
-                    {promo.price}
-                  </p>
-                )}
-                
-                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-                  <Clock className="w-4 h-4 text-primary" />
+                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
+                  <Clock className="w-3.5 h-3.5" />
                   <span>{promo.terms}</span>
                 </div>
                 
-                <Button className="w-full" size="lg" asChild>
+                <Button className="w-full" size="sm" asChild>
                   <a
-                    href={`https://wa.me/5511999999999?text=Olá, quero aproveitar a promoção: ${promo.title}`}
+                    href={`https://wa.me/5511999999999?text=Quero a promoção: ${promo.title}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Aproveitar oferta
+                    Aproveitar
                   </a>
                 </Button>
               </div>
