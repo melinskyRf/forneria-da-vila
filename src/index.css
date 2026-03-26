@@ -2,64 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    /* Rich warm palette - vibrant and professional */
-    --background: 35 25% 97%;
-    --foreground: 25 30% 10%;
+    --background: 40 20% 98%;
+    --foreground: 20 15% 15%;
 
-    --card: 35 30% 99%;
-    --card-foreground: 25 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 15% 15%;
 
-    --popover: 35 30% 99%;
-    --popover-foreground: 25 30% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 15% 15%;
 
-    /* Rich terracotta red - warm and inviting */
-    --primary: 8 72% 48%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 12 55% 42%;
+    --primary-foreground: 40 20% 98%;
 
-    /* Warm cream secondary */
-    --secondary: 38 45% 92%;
-    --secondary-foreground: 25 30% 10%;
+    --secondary: 35 18% 93%;
+    --secondary-foreground: 20 15% 15%;
 
-    --muted: 35 25% 88%;
-    --muted-foreground: 25 20% 35%;
+    --muted: 30 10% 90%;
+    --muted-foreground: 20 8% 46%;
 
-    /* Deep olive green accent */
-    --accent: 95 45% 32%;
+    --accent: 145 30% 28%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 65% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 35 20% 85%;
-    --input: 35 20% 85%;
-    --ring: 8 72% 48%;
+    --border: 30 12% 88%;
+    --input: 30 12% 88%;
+    --ring: 12 55% 42%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Rich custom tokens */
-    --wood: 28 45% 18%;
-    --cheese: 45 75% 68%;
-    --fire: 25 90% 52%;
-    --cream: 40 45% 95%;
-    --gold: 42 85% 55%;
-    --terracotta: 15 55% 45%;
-    
-    /* Rich gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(8 72% 48%), hsl(25 90% 52%));
-    --gradient-hero: linear-gradient(180deg, hsl(25 30% 8% / 0.8), hsl(25 30% 8% / 0.4));
-    --gradient-card: linear-gradient(145deg, hsl(35 30% 99%), hsl(38 45% 94%));
-    --gradient-accent: linear-gradient(135deg, hsl(95 45% 32%), hsl(95 40% 42%));
-    --gradient-gold: linear-gradient(135deg, hsl(42 85% 55%), hsl(38 80% 62%));
-    
-    /* Rich shadows */
-    --shadow-warm: 0 4px 20px -4px hsl(8 72% 48% / 0.25);
-    --shadow-card: 0 4px 24px -8px hsl(25 30% 10% / 0.1);
-    --shadow-elevated: 0 16px 48px -12px hsl(25 30% 10% / 0.18);
-    --shadow-glow: 0 0 40px -10px hsl(8 72% 48% / 0.3);
+    --shadow-card: 0 1px 3px 0 hsl(20 15% 15% / 0.06);
+    --shadow-elevated: 0 8px 24px -4px hsl(20 15% 15% / 0.1);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -72,34 +50,34 @@
   }
 
   .dark {
-    --background: 25 25% 5%;
-    --foreground: 35 20% 95%;
+    --background: 20 12% 7%;
+    --foreground: 35 12% 90%;
 
-    --card: 25 22% 9%;
-    --card-foreground: 35 20% 95%;
+    --card: 20 10% 11%;
+    --card-foreground: 35 12% 90%;
 
-    --popover: 25 22% 9%;
-    --popover-foreground: 35 20% 95%;
+    --popover: 20 10% 11%;
+    --popover-foreground: 35 12% 90%;
 
-    --primary: 8 68% 52%;
+    --primary: 12 50% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 28 18% 14%;
-    --secondary-foreground: 35 20% 95%;
+    --secondary: 20 10% 15%;
+    --secondary-foreground: 35 12% 90%;
 
-    --muted: 28 15% 16%;
-    --muted-foreground: 35 15% 55%;
+    --muted: 20 8% 18%;
+    --muted-foreground: 30 8% 55%;
 
-    --accent: 95 38% 42%;
+    --accent: 145 25% 38%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 55% 40%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 28 15% 16%;
-    --input: 28 15% 16%;
-    --ring: 8 68% 52%;
-    
+    --border: 20 8% 18%;
+    --input: 20 8% 18%;
+    --ring: 12 50% 50%;
+
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -127,38 +105,11 @@
 
 @layer utilities {
   .font-display {
-    font-family: 'Playfair Display', serif;
+    font-family: 'DM Serif Display', serif;
   }
   
   .font-sans {
-    font-family: 'Inter', sans-serif;
-  }
-
-  .text-gradient-warm {
-    background: var(--gradient-warm);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .bg-gradient-warm {
-    background: var(--gradient-warm);
-  }
-
-  .bg-gradient-hero {
-    background: var(--gradient-hero);
-  }
-
-  .bg-gradient-accent {
-    background: var(--gradient-accent);
-  }
-
-  .bg-gradient-gold {
-    background: var(--gradient-gold);
-  }
-
-  .shadow-warm {
-    box-shadow: var(--shadow-warm);
+    font-family: 'DM Sans', sans-serif;
   }
 
   .shadow-card {
@@ -167,25 +118,5 @@
 
   .shadow-elevated {
     box-shadow: var(--shadow-elevated);
-  }
-
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
-  }
-
-  /* Pattern backgrounds */
-  .pattern-dots {
-    background-image: radial-gradient(hsl(var(--primary) / 0.1) 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
-
-  .pattern-lines {
-    background-image: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 10px,
-      hsl(var(--primary) / 0.03) 10px,
-      hsl(var(--primary) / 0.03) 20px
-    );
   }
 }

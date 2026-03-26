@@ -1,56 +1,35 @@
-import { motion } from "framer-motion";
-
-const About = () => {
-  return (
-    <section id="sobre" className="py-20 bg-foreground">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-background mb-6">
-                Desde 2008 na Vila Madalena
-              </h2>
-              
-              <div className="space-y-4 text-background/75 leading-relaxed">
-                <p>
-                  O chef Ricardo Almeida aprendeu a técnica napolitana durante 6 meses em Nápoles, na Associazione Verace Pizza Napoletana. Voltou pra São Paulo em 2008 e abriu a Forneria da Vila com um forno a lenha feito por um mestre forneiro italiano.
-                </p>
-                <p>
-                  A massa leva farinha tipo 00, água, sal e fermento natural. Fermenta por 48 horas e assa a 450°C por 90 segundos. Continuamos no mesmo endereço, com o mesmo forno.
-                </p>
-              </div>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="grid grid-cols-2 gap-4"
-            >
-              {[
-                { value: "48h", label: "fermentação" },
-                { value: "450°C", label: "forno a lenha" },
-                { value: "90s", label: "de forno" },
-                { value: "16+", label: "anos" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="bg-background/5 border border-background/10 rounded-xl p-6 text-center"
-                >
-                  <p className="text-3xl font-display font-bold text-primary mb-1">{stat.value}</p>
-                  <p className="text-background/50 text-sm">{stat.label}</p>
-                </div>
-              ))}
-            </motion.div>
+const About = () => (
+  <section id="sobre" className="py-20 bg-foreground text-background">
+    <div className="container mx-auto px-4">
+      <div className="grid lg:grid-cols-2 gap-12 max-w-4xl mx-auto items-start">
+        <div>
+          <h2 className="font-display text-3xl font-bold mb-6">Sobre a Forneria</h2>
+          <div className="space-y-4 text-background/75 leading-relaxed text-[15px]">
+            <p>
+              Em 2008 o chef Ricardo Almeida voltou de 6 meses em Nápoles, onde aprendeu a técnica na Associazione Verace Pizza Napoletana. Abriu a Forneria da Vila com um forno a lenha feito por um forneiro italiano, no mesmo endereço da Vila Madalena onde estamos até hoje.
+            </p>
+            <p>
+              A massa leva farinha tipo 00, água, sal e fermento natural. Fermenta 48 horas. Assa a 450°C em 90 segundos.
+            </p>
           </div>
         </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            { v: "48h", l: "fermentação" },
+            { v: "450°C", l: "forno a lenha" },
+            { v: "90s", l: "de forno" },
+            { v: "2008", l: "desde" },
+          ].map((s) => (
+            <div key={s.l} className="bg-background/5 border border-background/10 rounded-lg p-5 text-center">
+              <p className="text-2xl font-display font-bold text-primary mb-0.5">{s.v}</p>
+              <p className="text-background/50 text-xs">{s.l}</p>
+            </div>
+          ))}
+        </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;
