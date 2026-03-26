@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
 import { ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -12,87 +11,61 @@ import pizzaBacon from "@/assets/pizza-bacon.jpg";
 
 const pizzas = [
   { name: "Margherita", price: "R$ 42", description: "Molho San Marzano, búfala, manjericão", image: pizzaMussarela },
-  { name: "Calabresa Artesanal", price: "R$ 46", description: "Calabresa defumada, cebola roxa caramelizada", image: pizzaCalabresa, badge: "Mais Pedida" },
+  { name: "Calabresa Artesanal", price: "R$ 46", description: "Calabresa defumada, cebola roxa caramelizada", image: pizzaCalabresa },
   { name: "Portuguesa", price: "R$ 48", description: "Presunto, ovos de codorna, cebola, azeitonas", image: pizzaPortuguesa },
   { name: "Quattro Formaggi", price: "R$ 52", description: "Gorgonzola, provolone, parmesão, búfala", image: pizzaQuatroQueijos },
   { name: "Frango c/ Catupiry", price: "R$ 48", description: "Frango desfiado, catupiry original, milho", image: pizzaFrangoCatupiry },
-  { name: "Bacon Crocante", price: "R$ 54", description: "Bacon artesanal, cebola crispy, cheddar", image: pizzaBacon, badge: "Novidade" },
+  { name: "Bacon Crocante", price: "R$ 54", description: "Bacon artesanal, cebola crispy, cheddar", image: pizzaBacon },
 ];
 
 const Menu = () => {
   return (
-    <section id="cardapio" className="py-20 bg-secondary/30">
+    <section id="cardapio" className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
-            Nosso Cardápio
-          </h2>
+        <div className="mb-10">
+          <h2 className="font-display text-3xl font-bold text-foreground mb-2">Cardápio</h2>
           <p className="text-muted-foreground">
-            Pizzas individuais (~30cm). Massa de fermentação natural, forno a lenha.
+            Pizzas individuais (~30cm), massa fermentação natural, forno a lenha.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {pizzas.map((pizza, index) => (
-            <motion.div
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl">
+          {pizzas.map((pizza) => (
+            <div
               key={pizza.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              className="group bg-card rounded-xl overflow-hidden shadow-card hover:shadow-elevated transition-shadow"
+              className="group bg-card rounded-lg overflow-hidden border border-border hover:border-primary/30 transition-colors"
             >
-              <div className="aspect-[4/3] overflow-hidden relative">
+              <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src={pizza.image}
                   alt={pizza.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                {pizza.badge && (
-                  <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-2.5 py-1 rounded-full">
-                    {pizza.badge}
-                  </span>
-                )}
-                <span className="absolute top-3 right-3 bg-background/90 backdrop-blur-sm text-foreground font-bold px-2.5 py-1 rounded-full text-sm">
-                  {pizza.price}
-                </span>
               </div>
-              
-              <div className="p-5">
-                <h3 className="font-display text-lg font-bold text-foreground mb-1">
-                  {pizza.name}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {pizza.description}
-                </p>
-                <Button className="w-full" size="sm" asChild>
+              <div className="p-4">
+                <div className="flex items-baseline justify-between mb-1">
+                  <h3 className="font-display text-lg text-foreground">{pizza.name}</h3>
+                  <span className="text-primary font-semibold">{pizza.price}</span>
+                </div>
+                <p className="text-muted-foreground text-sm mb-3">{pizza.description}</p>
+                <Button size="sm" className="w-full" asChild>
                   <a
                     href={`https://wa.me/5511999999999?text=Quero pedir: ${pizza.name}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <ShoppingBag className="w-4 h-4 mr-2" />
-                    Pedir agora
+                    <ShoppingBag className="w-3.5 h-3.5 mr-1.5" />
+                    Pedir
                   </a>
                 </Button>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <div className="text-center mt-10">
-          <p className="text-muted-foreground text-sm mb-3">
-            Temos também entradas, bebidas e sobremesas.
-          </p>
+        <div className="mt-8">
           <Button variant="outline" asChild>
-            <Link to="/cardapio-completo">
-              Ver cardápio completo
-            </Link>
+            <Link to="/cardapio-completo">Ver cardápio completo →</Link>
           </Button>
         </div>
       </div>
